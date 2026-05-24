@@ -1,0 +1,300 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="fw-bold">OAC Requests</h2>
+    <p class="text-muted mb-0">
+      Manage YouTube Official Artist Channel requests
+    </p>
+  </div>
+
+  <button class="btn btn-gradient" (click)="newRequest()">
+    + New OAC Request
+  </button>
+</div>
+
+<!-- SEARCH -->
+<div class="card-modern p-3 mb-4">
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control bg-dark text-white border-0"
+        placeholder="Search..."
+        [(ngModel)]="searchText">
+    </div>
+
+    <div class="col-md-3">
+      <select
+        class="form-control bg-dark text-white border-0"
+        [(ngModel)]="statusFilter">
+
+        <option value="">All Status</option>
+        <option value="PENDING">Pending</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+
+      </select>
+    </div>
+
+    <div class="col-md-3 text-end">
+      <button class="btn btn-dark toggle-btn" (click)="toggleView()">
+        <i class="fa-solid fa-border-all me-2"></i>
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- GRID -->
+<div class="row g-4" *ngIf="viewMode === 'grid'">
+
+  <div class="col-md-4" *ngFor="let r of filteredRequests()">
+
+    <div class="card-modern p-3 release-card">
+
+      <h5>{{r.labelName}}</h5>
+
+      <small class="text-muted">{{r.email}}</small>
+
+      <div class="mt-2">
+        <span class="badge bg-warning">
+          {{r.status}}
+        </span>
+      </div>
+
+      <div class="mt-3">
+        <small>Distributor: {{r.distributorName}}</small>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+
+        <button
+          class="btn btn-sm btn-outline-light"
+          (click)="editRequest(r)">
+          Edit
+        </button>
+
+        <button
+          class="btn btn-sm btn-outline-danger"
+          (click)="deleteRequest(r.id)">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="card-modern p-3" *ngIf="viewMode === 'table'">
+
+  <table class="table table-dark table-borderless align-middle">
+
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Label</th>
+        <th>Distributor</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let r of filteredRequests()">
+
+        <td>{{r.email}}</td>
+        <td>{{r.labelName}}</td>
+        <td>{{r.distributorName}}</td>
+
+        <td>
+          <span class="badge bg-warning">
+            {{r.status}}
+          </span>
+        </td>
+
+        <td>
+
+          <button
+            class="btn btn-sm btn-outline-light me-2"
+            (click)="editRequest(r)">
+            Edit
+          </button>
+
+          <button
+            class="btn btn-sm btn-outline-danger"
+            (click)="deleteRequest(r.id)">
+            Delete
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<!-- MODAL -->
+<div class="custom-modal" *ngIf="showModal">
+
+  <div class="modal-dialog modal-xl">
+
+    <div class="modal-content bg-dark text-white p-4">
+
+      <h4>
+        {{isEdit ? 'Edit OAC Request' : 'New OAC Request'}}
+      </h4>
+
+      <div class="row g-3 mt-3">
+
+        <div class="col-md-6">
+          <label>Email</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.email">
+        </div>
+
+        <div class="col-md-6">
+          <label>Phone Number</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.phoneNumber">
+        </div>
+
+        <div class="col-md-4">
+          <label>Instagram</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.instagramUrl">
+        </div>
+
+        <div class="col-md-4">
+          <label>Facebook</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.facebookUrl">
+        </div>
+
+        <div class="col-md-4">
+          <label>Website</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.websiteUrl">
+        </div>
+
+        <div class="col-md-6">
+          <label>Distributor Name</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.distributorName">
+        </div>
+
+        <div class="col-md-6">
+          <label>Label Name</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.labelName">
+        </div>
+
+        <div class="col-md-6">
+          <label>UPC</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.upc">
+        </div>
+
+        <div class="col-md-6">
+          <label>ISRC</label>
+          <input class="form-control bg-dark text-white"
+                 [(ngModel)]="form.isrc">
+        </div>
+
+      </div>
+
+      <hr>
+
+      <h5>Music Links</h5>
+
+      <div
+        *ngFor="let l of form.links; let i = index"
+        class="row g-2 mb-3">
+
+        <div class="col-md-5">
+          <input
+            class="form-control bg-dark text-white"
+            placeholder="Platform Name"
+            [(ngModel)]="l.name">
+        </div>
+
+        <div class="col-md-5">
+          <input
+            class="form-control bg-dark text-white"
+            placeholder="URL"
+            [(ngModel)]="l.link">
+        </div>
+
+        <div class="col-md-2">
+          <button
+            class="btn btn-danger w-100"
+            (click)="removeLink(i)">
+            Remove
+          </button>
+        </div>
+
+      </div>
+
+      <button class="btn btn-outline-light mb-4" (click)="addLink()">
+        + Add Link
+      </button>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label>Artist Image</label>
+          <input
+            type="file"
+            class="form-control"
+            (change)="onArtistImageSelect($event)">
+        </div>
+
+        <div class="col-md-6">
+          <label>Identity Proof</label>
+          <input
+            type="file"
+            class="form-control"
+            (change)="onIdentityProofSelect($event)">
+        </div>
+
+      </div>
+
+      <div class="form-check mt-4">
+
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [(ngModel)]="form.acceptedTerms">
+
+        <label class="form-check-label">
+          I accept the terms and conditions
+        </label>
+
+      </div>
+
+      <div class="mt-4 d-flex justify-content-end gap-2">
+
+        <button class="btn btn-secondary" (click)="closeModal()">
+          Cancel
+        </button>
+
+        <button class="btn btn-gradient" (click)="saveRequest()">
+          Save
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,125 @@
+<section>
+
+    <div class="auth-wrapper">
+        <div class="back">
+            <button class="back-btn" routerLink="/home"><i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+        <div class="auth-card row g-0">
+
+            <!-- LEFT PANEL -->
+            <div class="col-lg-5 left-panel d-none d-lg-flex">
+                <div class="content">
+                    <div class="logo">
+                        <div class="logo-section" routerLink="/">
+                            <img src="sunodistro_logo_light-removebg-preview.png" class="logo">
+                            <span class="org-name">Sunodistro</span>
+                        </div>
+                    </div>
+
+                    <div class="text-section">
+                        <p class="small-text">You can easily</p>
+                        <h2>
+                            Get access your personal hub for clarity and productivity
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="col-lg-7 col-12 right-panel d-flex flex-column">
+
+                <div class="mobile-logo ">
+                    <div class="logo-section mb-4" routerLink="/">
+                        <img src="sunodistro_logo_light-removebg-preview.png">
+                        <span class="org-name">Sunodistro</span>
+                    </div>
+                </div>
+                <div class="form-container">
+
+                    <form (ngSubmit)="isLoginMode ? login() : register()" #form="ngForm">
+
+                        <div class="title">
+                            <!-- <span class="star">*</span> -->
+                            <h4 style="color: #f97316;">{{ isLoginMode ? 'Welcome Back' : 'Create an account' }}</h4>
+                            <p>
+                                {{ isLoginMode
+                                ? 'Login to access your dashboard'
+                                : 'Access your tasks, notes, and projects anytime' }}
+                            </p>
+                        </div>
+
+                        <!-- REGISTER ONLY -->
+                        <div *ngIf="!isLoginMode">
+                            <div class="mb-4 image-upload">
+
+                                <label class="form-label">Profile Image</label>
+
+                                <div class="image-box" (click)="fileInput.click()">
+
+                                    <!-- PREVIEW -->
+                                    <img *ngIf="imagePreview; else placeholder" [src]="imagePreview" alt="preview">
+
+                                    <!-- PLACEHOLDER -->
+                                    <ng-template #placeholder>
+                                        <div class="placeholder">
+                                            <span>+</span>
+                                            <p>Upload Photo</p>
+                                        </div>
+                                    </ng-template>
+
+                                    <input type="file" #fileInput hidden accept="image/*"
+                                        (change)="onFileSelect($event)">
+                                </div>
+
+                            </div>
+                            <div class="mb-3">
+                                <label>First Name</label>
+                                <input type="text" class="form-control" [(ngModel)]="firstName" name="firstName"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Last Name</label>
+                                <input type="text" class="form-control" [(ngModel)]="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="mb-3">
+                            <label>Your email</label>
+                            <input type="email" class="form-control" [(ngModel)]="email" name="email" required>
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="mb-3 password-field">
+                            <label>Password</label>
+                            <div class="input-group">
+                                <input [type]="showPassword ? 'text' : 'password'" class="form-control"
+                                    [(ngModel)]="password" name="password" required>
+
+                                <span class="input-group-text" (click)="togglePassword()">
+                                    👁
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button class="btn btn-primary w-100">
+                            {{ isLoginMode ? 'Login' : 'Register' }}
+                        </button>
+
+                        <!-- SWITCH -->
+                        <p class="bottom-text">
+                            {{ isLoginMode ? "Don't have an account?" : "Already have an account?" }}
+                            <a (click)="toggleMode()" style="cursor:pointer;">
+                                {{ isLoginMode ? 'Sign up' : 'Login' }}
+                            </a>
+                        </p>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

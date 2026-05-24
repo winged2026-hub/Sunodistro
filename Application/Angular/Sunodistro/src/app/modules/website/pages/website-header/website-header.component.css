@@ -1,0 +1,307 @@
+/* ================= HEADER BASE ================= */
+.custom-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 12px 20px;
+}
+
+/* Prevent content hiding behind fixed header */
+body {
+  padding-top: 75px;
+}
+
+/* ================= LAYOUT ================= */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ================= LOGO ================= */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo {
+  width: 42px;
+  object-fit: contain;
+}
+
+.org-name {
+  font-weight: 700;
+  color: #fff;
+  font-size: 18px;
+}
+
+/* ================= NAV ================= */
+.desktop-nav {
+  display: flex;
+  gap: 25px;
+}
+
+.desktop-nav a {
+  color: #bbb;
+  font-size: 14px;
+  text-decoration: none;
+  position: relative;
+  transition: 0.3s;
+}
+
+.desktop-nav a:hover {
+  color: #fff;
+}
+
+/* ACTIVE LINK */
+.desktop-nav a.active-link,
+.mobile-links a.active-link {
+  color: #fff;
+  font-weight: 600;
+}
+
+.desktop-nav a.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #facc15, #ef16e1);
+}
+
+/* ================= RIGHT SIDE ================= */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ================= LOGIN BUTTON ================= */
+.login-btn {
+  background: var(--primary-gradient);
+  border: none;
+  padding: 8px 20px;
+  color: #fff;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ================= PROFILE ================= */
+.profile-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+.profile-btn img,
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.profile-btn img {
+  object-fit: cover;
+}
+
+.avatar {
+  background: linear-gradient(135deg, #facc15, #ef16e1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* USER NAME */
+.user-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ================= DROPDOWN ================= */
+.dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 220px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-header {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 5px;
+}
+
+.dropdown-header small {
+  display: block;
+  color: #888;
+}
+
+.dropdown a {
+  padding: 8px;
+  text-decoration: none;
+  color: #333;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.dropdown a:hover {
+  background: #f5f5f5;
+}
+
+/* ================= MOBILE MENU ================= */
+.mobile-menu {
+  display: none;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #ff4d4f;
+  cursor: pointer;
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+  position: absolute;
+  inset: 0;
+  /* ✅ better than top/left/width/height */
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.918);
+  backdrop-filter: blur(2px);
+
+  z-index: 9999;
+}
+
+/* ================= DRAWER ================= */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 260px;
+  height: 100%;
+  background: #111 !important;
+  z-index: 10001;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.3s ease;
+}
+
+.mobile-drawer.open {
+  right: 0;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+/* ================= MOBILE USER ================= */
+.mobile-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.mobile-user img,
+.mobile-user .avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+/* ================= MOBILE LOGIN ================= */
+.mobile-login button {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--primary-gradient);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+/* ================= MOBILE LINKS ================= */
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mobile-links a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+  margin: .6rem 0;
+}
+
+.mobile-links a:hover {
+  color: #fff;
+}
+
+/* ================= LOGOUT ================= */
+.logout-btn {
+  margin-top: auto;
+  background: #ff4d4f;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* SHOW ONLY ON DESKTOP */
+.desktop-only {
+  display: flex;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+}

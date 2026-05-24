@@ -1,0 +1,145 @@
+.artist-page {
+  color: #fff;
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: center;       /* vertical center */
+  min-height: 100vh;         /* full screen height */
+  padding: 10px;
+}
+
+
+
+
+/* Tabs */
+.tabs-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+
+/* Tabs */
+.submit-btn {
+  flex: 1;
+  text-align: center;
+  border: none;
+  background: var(--primary-gradient);
+  padding: 10px 26px;
+  border-radius: 20rem;
+  font-weight: 600;
+  color: #fff;
+  z-index: 2;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Form */
+.form-section {
+  width: 100%;
+  max-width: 900px; /* tighter = better UX */
+  /* background: #020617; */
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.upload-box {
+  width: 120px;
+  height: 120px;
+  background: #111827;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px dashed #374151;
+  transition: 0.3s;
+}
+
+.upload-box:hover {
+  border-color: #6366f1;
+}
+
+/* Upload text */
+.upload-text {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* Image preview */
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay on hover */
+.overlay-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  font-size: 12px;
+  padding: 4px;
+  color: #fff;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.upload-box:hover .overlay-text {
+  opacity: 1;
+}
+
+/* Inputs */
+.custom-input {
+  background: #111827;
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  height: 45px;
+}
+
+.custom-input:focus {
+  box-shadow: none;
+}
+
+/* Info */
+.info-box {
+  background: #1f2937;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Hint */
+.hint {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.link-box {
+  background: #1f2937;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.add-btn {
+  background: transparent;
+  border: 1px dashed #4b5563;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #9ca3af;
+  cursor: pointer;
+  width: 100%;
+}
+
+.remove-btn {
+  background: #7f1d1d;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}

@@ -1,0 +1,106 @@
+/* HERO */
+
+.hero {
+    height: 50vh;
+    background: url("https://images.unsplash.com/photo-1598488035139-bdbb2231ce04") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* GOLD COLOR */
+
+.text-gold {
+    color: #f97316;
+}
+
+
+/* ABOUT */
+
+.about {
+    background: #111;
+}
+
+
+/* SERVICES */
+
+.services {
+    background: #0b0b0b;
+    color: white;
+}
+
+.service-box {
+    margin-bottom: 30px;
+}
+
+.service-box i {
+    font-size: 40px;
+    color: #f97316;
+    margin-bottom: 10px;
+}
+
+
+.price-box {
+    border: 1px solid #f97316;
+    display: inline-block;
+    padding: 20px;
+    color: white;
+}
+
+
+/* TESTIMONIAL */
+
+.testimonial {
+    background: #111;
+    color: white;
+}
+
+.testimonial-text {
+    font-size: 20px;
+    max-width: 700px;
+    margin: auto;
+}
+
+
+/* CTA */
+
+.cta {
+    background: #0b0b0b;
+    color: white;
+}
+
+.btn-gold {
+    background: #f97316;
+    color: black;
+    padding: 10px 25px;
+    border: none;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #000;
+    color: white;
+}
+
+.footer i {
+    margin: 0 10px;
+    color: #f97316;
+}

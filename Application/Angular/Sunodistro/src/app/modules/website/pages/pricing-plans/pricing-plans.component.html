@@ -1,0 +1,155 @@
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Pricing</h1>
+
+        <p>Safely collect, process, and share your data with the plan that’s right for you.</p>
+
+    </div>
+
+</section>
+
+
+<!-- PRICING CARDS -->
+
+<section class="container my-5">
+
+    <div class="row g-4">
+
+        <!-- FREE -->
+
+        <div class="col-lg-4" *ngFor="let p of plans">
+
+            <div class="pricing-card">
+
+                <h4>{{p.name}}</h4>
+
+                <p class="price">${{p.price}} <span class="text-muted">per {{p.billingType}}</span></p>
+
+                <p class="text-muted">Explore the product and power small personal projects.</p>
+
+                <hr>
+                <p class="feature">✔ {{p.maxArtists}}</p>
+                <p class="feature">✔ {{p.maxReleases}}</p>
+                <p class="feature">✔ 500 Encrypts</p>
+                <p class="feature">✔ 500 Decrypts</p>
+                <p class="feature">✔ 250 Cage Runs</p>
+
+                <button class="btn btn-custom mt-3" (click)="subscribe(p.id)">Get Started</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMPARE PLANS -->
+
+<section class="container compare-section">
+
+    <h4 class="mb-4">Compare plans</h4>
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+                    <th></th>
+                    <th>Free</th>
+                    <th>Pro</th>
+                    <th>Enterprise</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Encrypts included</td>
+                    <td>500</td>
+                    <td>Unlimited</td>
+                    <td>Unlimited</td>
+                </tr>
+
+                <tr>
+                    <td>Decrypts included</td>
+                    <td>500</td>
+                    <td>5000</td>
+                    <td>Custom</td>
+                </tr>
+
+                <tr>
+                    <td>Cage Runs included</td>
+                    <td>250</td>
+                    <td>2500</td>
+                    <td>Custom</td>
+                </tr>
+
+                <tr>
+                    <td>Multiple Users</td>
+                    <td></td>
+                    <td>✔</td>
+                    <td>✔</td>
+                </tr>
+
+                <tr>
+                    <td>Email Support</td>
+                    <td>✔</td>
+                    <td>✔</td>
+                    <td>✔</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- COMPLIANCE -->
+
+<section class="container compliance">
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+
+            <div class="compliance-card">
+
+                <h4>PCI DSS</h4>
+
+                <p>Any organisation that accepts or processes payment cards must validate compliance.</p>
+
+                <button class="btn btn-custom">Contact Sales</button>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="compliance-card">
+
+                <h4>PII & HIPAA</h4>
+
+                <p>Secure, process, and transmit Personally Identifiable Information and ePHI.</p>
+
+                <button class="btn btn-custom">Contact Sales</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

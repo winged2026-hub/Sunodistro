@@ -1,0 +1,198 @@
+/* GLOBAL */
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Inter, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    background: transparent;
+    padding: 20px 0;
+}
+
+.navbar-brand {
+    font-size: 22px;
+    color: white;
+}
+
+.nav-link {
+    color: #cfcfcf !important;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.nav-link:hover {
+    color: white !important;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    padding: 120px 0 80px;
+    text-align: center;
+    background: radial-gradient(circle at top, #1a1a2e, #050505);
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #9a9a9a;
+    font-size: 16px;
+}
+
+
+/* PRICING CARDS */
+
+.pricing-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 35px;
+    height: 100%;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    background-color: #f97316 !important;
+}
+
+.pricing-card h4 {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.price {
+    font-size: 34px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.feature {
+    color: #b0b0b0;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+
+/* BUTTON */
+
+.btn-custom {
+    background: white;
+    color: black;
+    border-radius: 30px;
+    padding: 8px 22px;
+    font-size: 14px;
+    border: none;
+    transition: 0.2s;
+}
+
+.btn-custom:hover {
+    background: #e6e6e6;
+}
+
+
+/* COMPARE TABLE */
+
+.compare-section {
+    margin-top: 90px;
+}
+
+.compare-section h4 {
+    margin-bottom: 25px;
+}
+
+.table {
+    color: #dcdcdc;
+}
+
+.table td,
+.table th {
+    border-color: rgba(255, 255, 255, 0.08);
+    padding: 18px;
+    font-size: 14px;
+}
+
+.table th {
+    font-weight: 500;
+}
+
+
+/* COMPLIANCE CARDS */
+
+.compliance {
+    margin-top: 90px;
+}
+
+.compliance-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: 0.3s;
+}
+
+.compliance-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.compliance-card h4 {
+    margin-bottom: 15px;
+}
+
+.compliance-card p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+
+/* FOOTER */
+
+footer {
+    margin-top: 100px;
+    padding: 70px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer h6 {
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+footer a {
+    color: #9a9a9a;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width:768px) {
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .pricing-card {
+        padding: 25px;
+    }
+
+}

@@ -1,0 +1,27 @@
+body {
+    background-color: #161f2c !important;
+    color: #fff;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #facc15, #ef16e1, #f97316);
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+h2 {
+    color: #fff;
+}

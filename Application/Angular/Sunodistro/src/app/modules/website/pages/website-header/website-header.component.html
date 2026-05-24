@@ -1,0 +1,100 @@
+<header class="custom-header">
+  <div class="container header-inner">
+
+    <!-- LOGO -->
+    <div class="logo-section" routerLink="/">
+      <img src="sunodistro_logo_light-removebg-preview.png" class="logo">
+      <span class="org-name">Sunodistro</span>
+    </div>
+
+    <!-- DESKTOP NAV -->
+    <nav class="desktop-nav">
+      <a routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/about" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}">About</a>
+      <a routerLink="/pricing-plans" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}">Pricing</a>
+      <a routerLink="/faqs" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}">Faqs</a>
+      <a routerLink="/contact" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}">Contact</a>
+    </nav>
+
+    <!-- RIGHT SIDE -->
+    <div class="header-actions">
+
+      <!-- LOGIN -->
+      <button *ngIf="!authService.isLoggedIn() " class="login-btn desktop-only" routerLink="/login">
+        Login
+      </button>
+
+      <!-- PROFILE -->
+      <div *ngIf="authService.isLoggedIn() " class="profile-wrapper desktop-only" (click)="toggleDropdown($event)">
+
+        <div class="profile-btn">
+          <img *ngIf="user?.data.imageUrl; else avatar" [src]="user?.data.imageUrl">
+          <ng-template #avatar>
+            <div class="avatar">{{ user?.data.firstName?.charAt(0) }}</div>
+          </ng-template>
+        </div>
+
+        <span class="user-name">{{ user?.data.firstName }}</span>
+
+        <!-- DROPDOWN -->
+        <div class="dropdown" *ngIf="showDropdown" (click)="$event.stopPropagation()">
+          <div class="dropdown-header">
+            <strong>{{ user?.data.firstName }} {{ user?.data.lastName }}</strong>
+            <small>{{ user?.data.email }}</small>
+          </div>
+
+          <a routerLink="/user/dashboard">My Profile</a>
+          <a (click)="logout()">Logout</a>
+        </div>
+      </div>
+
+      <!-- MOBILE ICON -->
+      <div class="mobile-menu" (click)="toggleMobileMenu()">☰</div>
+
+    </div>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="overlay" *ngIf="mobileOpen" (click)="toggleMobileMenu()"></div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" [class.open]="mobileOpen">
+    <div class="drawer-header">
+      <h5>Menu</h5>
+      <button class="close-btn" (click)="toggleMobileMenu()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+
+    <!-- NAV -->
+    <nav class="mobile-links">
+      <a routerLink="" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}"
+        (click)="toggleMobileMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="active-link" (click)="toggleMobileMenu()">About</a>
+      <a routerLink="/pricing-plans" routerLinkActive="active-link" (click)="toggleMobileMenu()">Pricing</a>
+      <a routerLink="/faqs" routerLinkActive="active-link" (click)="toggleMobileMenu()">Faqs</a>
+      <a routerLink="/contact" routerLinkActive="active-link" (click)="toggleMobileMenu()">Contact</a>
+    </nav>
+
+    <!-- USER -->
+    <div class="mobile-user logout-btn bg-white my-3" *ngIf="authService.isLoggedIn()">
+      <img *ngIf="user?.data.imageUrl; else mobAvatar" [src]="user?.data.imageUrl">
+      <ng-template #mobAvatar>
+        <div class="avatar">{{ user?.data.firstName?.charAt(0) }}</div>
+      </ng-template>
+
+      <div>
+        <p class="mt-3" style="color: #f97316;">{{ user?.data.firstName }}</p>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div *ngIf="!authService.isLoggedIn()" class="mobile-login my-2">
+      <button routerLink="/login" (click)="toggleMobileMenu()">Login</button>
+    </div>
+    <!-- LOGOUT -->
+    <button *ngIf="authService.isLoggedIn()" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+
+  </div>
+</header>

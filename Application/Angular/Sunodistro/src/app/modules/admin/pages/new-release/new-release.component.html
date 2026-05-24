@@ -1,0 +1,313 @@
+<div class="release-page">
+
+    <!-- 🔙 Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <h4 class="mb-0">New Releases</h4>
+        </div>
+
+    </div>
+
+    <!-- 🔹 Tabs -->
+    <div class="tabs-container">
+        <div class="tabs">
+
+            <div class="tab-slider" [style.transform]="sliderPosition"></div>
+
+            <button class="tab" [class.active]="activeTab === 'basic'" (click)="setTab('basic', 0)">
+                Basic
+            </button>
+
+            <button class="tab" [class.active]="activeTab === 'tracks'" (click)="setTab('tracks', 1)">
+                Tracks
+            </button>
+
+            <button class="tab" [class.active]="activeTab === 'date'" (click)="setTab('date', 2)">
+                Date
+            </button>
+
+        </div>
+    </div>
+
+    <!-- 🔹 TAB CONTENT -->
+
+    <!-- BASIC -->
+    <div *ngIf="activeTab==='basic'" class="form-section">
+
+        <!-- Artwork -->
+        <div class="mb-4">
+
+            <label class="form-label">Artwork *</label>
+
+            <div class="upload-box" (click)="fileInput.click()">
+
+                <!-- Hidden input -->
+                <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden />
+
+                <!-- Preview -->
+                <ng-container *ngIf="imagePreview; else uploadPlaceholder">
+                    <img [src]="imagePreview" class="preview-img" />
+                    <div class="overlay-text">Reupload</div>
+                </ng-container>
+
+                <!-- Placeholder -->
+                <ng-template #uploadPlaceholder>
+                    <span class="upload-text">Upload</span>
+                </ng-template>
+
+            </div>
+
+            <div class="info-box mt-3">
+                You must check the poster guidelines from the link below before designing: 👉
+                https://sunodistro.com/%f0%9f%8e%b5-poster-artwork-guidelines Posters that do not follow the mentioned
+                instructions may be rejected.
+            </div>
+        </div>
+
+        <!-- Title -->
+        <div class="mb-4">
+            <label>Release Title *</label>
+            <input class="form-control custom-input" [(ngModel)]="form.releaseTitle" name="releaseTitle">
+        </div>
+
+
+        <!-- AI Song -->
+        <div class="mb-4">
+            <label>AI Song *</label>
+            <select class="form-select custom-input" [(ngModel)]="form.aiSong" name="aiSong">
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- TRACKS -->
+    <div *ngIf="activeTab==='tracks'" class="form-section">
+
+        <h5>Add Tracks</h5>
+
+        <!-- Release Type — add custom-input class -->
+        <div class="mb-4">
+            <label>Release Type *</label>
+            <select class="form-select custom-input" [(ngModel)]="form.releaseType" (change)="onReleaseTypeChange()"
+                name="releaseType">
+                <option [ngValue]="ReleaseType.SINGLE">Single</option>
+                <option [ngValue]="ReleaseType.EP">EP (max 6 tracks)</option>
+                <option [ngValue]="ReleaseType.ALBUM">Album</option>
+            </select>
+        </div>
+        <!-- Track header — show track count info -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5>Add Tracks</h5>
+            <span class="track-count-badge">
+                {{ tracks.length }}
+                <ng-container [ngSwitch]="form.releaseType">
+                    <span *ngSwitchCase="ReleaseType.SINGLE">/ 1 track</span>
+                    <span *ngSwitchCase="ReleaseType.EP">/ 6 max</span>
+                    <span *ngSwitchDefault>tracks</span>
+                </ng-container>
+            </span>
+        </div>
+
+        <!-- Artist (release level) -->
+        <div class="mb-4">
+            <label>Artist *</label>
+            <select [(ngModel)]="form.artistId">
+                <option *ngFor="let a of artists" [value]="a.id">
+                    {{ a.name }}
+                </option>
+            </select>
+        </div>
+
+
+        <hr>
+
+        <!-- 🔁 TRACK LOOP -->
+        <div *ngFor="let track of tracks; let i = index" class="track-card-modern">
+
+            <!-- HEADER -->
+            <div class="track-header" (click)="toggleTrack(i)">
+
+                <div class="left">
+                    <span class="track-number">#{{ i + 1 }}</span>
+
+                    <div class="track-info">
+                        <div class="title">
+                            {{ track.trackTitle || 'Untitled Track' }}
+                        </div>
+
+                        <div class="sub">
+                            <span *ngIf="track.audioFile" class="uploaded">✔ Uploaded</span>
+                            <span *ngIf="!track.audioFile" class="pending">No File</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right">
+                    <span class="chevron" [class.rotate]="expandedTrackIndex === i"><i
+                            class="fa-solid fa-chevron-down"></i></span>
+                </div>
+            </div>
+
+            <!-- BODY -->
+            <div class="track-body" [class.open]="expandedTrackIndex === i">
+
+                <!-- Title -->
+                <div class="mb-2">
+                    <label>Title *</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.trackTitle" name="title{{i}}">
+                </div>
+
+                <!-- Version -->
+                <div class="mb-2">
+                    <label>Version</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.version" name="version{{i}}">
+                </div>
+
+                <!-- Upload -->
+                <div class="mb-2">
+                    <label>Upload *</label>
+                    <input type="file" (change)="onAudioFileSelected($event, i)">
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Featuring </label>
+                    <select multiple class="form-select custom-input" [(ngModel)]="track.featuring">
+                        <option *ngFor="let a of artists" [ngValue]="a">{{ a.name }}</option>
+                    </select>
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Author *</label>
+                    <select multiple class="form-select custom-input" [(ngModel)]="track.author">
+                        <option *ngFor="let a of artists" [ngValue]="a">{{ a.name }}</option>
+                    </select>
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Composers *</label>
+                    <select multiple class="form-select custom-input" [(ngModel)]="track.composers">
+                        <option *ngFor="let a of artists" [ngValue]="a">{{ a.name }}</option>
+                    </select>
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Producer</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.producer" name="producer{{i}}">
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Publisher</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.publisher" name="publisher{{i}}">
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Label *</label>
+                    <input class="form-control custom-input" [(ngModel)]="form.label" name="label{{i}}">
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>C Line *</label>
+                    <input class="form-control custom-input" [(ngModel)]="form.cLine" name="cLine{{i}}">
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>p line *</label>
+                    <input class="form-control custom-input" [(ngModel)]="form.pLine" name="pLine{{i}}">
+                </div>
+
+                <!-- Explicit Lyrics -->
+                <div class="mb-4">
+                    <label>Explicit Lyrics *</label>
+                    <select class="form-select custom-input" [(ngModel)]="track.explicitLyrics"
+                        name="explicitLyrics{{i}}">
+                        <option [ngValue]="true">Yes</option>
+                        <option [ngValue]="false">No</option>
+                    </select>
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Genre *</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.genre" name="genre{{i}}">
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Music Mood *</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.musicMood" name="musicMood{{i}}">
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Language *</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.language" name="language{{i}}">
+                </div>
+
+                <!-- Explicit Lyrics -->
+                <div class="mb-4">
+                    <label>Parental Advisory *</label>
+                    <select class="form-select custom-input" [(ngModel)]="form.parentalAdvisory"
+                        name="parentalAdvisory{{i}}">
+                        <option [ngValue]="true">Yes</option>
+                        <option [ngValue]="false">No</option>
+                    </select>
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label>Lyrics</label>
+                    <input class="form-control custom-input" [(ngModel)]="form.lyrics" name="lyrics{{i}}">
+                </div>
+
+                <!-- ISRC -->
+                <div class="mb-2">
+                    <label>ISRC</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.isrc" name="isrc{{i}}">
+                </div>
+
+                <!-- UPC -->
+                <div class="mb-2">
+                    <label>UPC</label>
+                    <input class="form-control custom-input" [(ngModel)]="track.upc" name="upc{{i}}">
+                </div>
+
+                <!-- Remove -->
+                <button *ngIf="tracks.length > 1" class="btn btn-danger mt-2" (click)="removeTrack(i)">
+                    Remove Track
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Add Track -->
+        <button class="btn btn-primary mt-3" (click)="addTrack()">
+            + Add Track
+        </button>
+
+    </div>
+
+    <!-- DATE -->
+    <div *ngIf="activeTab==='date'" class="form-section">
+        <h5>Release Date</h5>
+        <input type="date" class="form-control custom-input" [(ngModel)]="form.releaseDate">
+        <div class="text-end">
+            <button class="submit-btn" (click)="submit()">
+                Create
+            </button>
+        </div>
+    </div>
+
+</div>

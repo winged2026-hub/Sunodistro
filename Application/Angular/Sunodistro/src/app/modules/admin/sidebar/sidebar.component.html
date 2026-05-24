@@ -1,0 +1,155 @@
+<div class="sidebar">
+
+    <!-- Logo -->
+    <div class="logo-section align-items-center gap-2 mb-4" routerLink="/profile">
+        <div>
+            <img src="sunodistro_logo_light-removebg-preview.png" alt="Organization Logo" class="logo">
+        </div> 
+        <div class="org-name">Sunodistro 
+            <h6>ADMIN PANEL</h6>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-square-poll-vertical"></i></div>
+        <div class="menu-name">Dashboard</div>
+    </a>
+    <a routerLink="/admin/releases" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-music"></i></div>
+        <div class="menu-name">Releases</div>
+    </a>
+    <a routerLink="/admin/artists" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-user-group"></i></div>
+        <div class="menu-name">Artists</div>
+    </a>
+    <!-- <a routerLink="/user/labels" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-award"></i></div>
+        <div class="menu-name">Labels</div>
+    </a> -->
+    <a routerLink="/admin/wallet" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-wallet"></i></div>
+        <div class="menu-name">Payments</div>
+    </a>
+    <a routerLink="/admin/services" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <div class="menu-name">Services</div>
+    </a>
+    <a routerLink="/admin/support" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-circle-question"></i></div>
+        <div class="menu-name">Support</div>
+    </a>
+    <a routerLink="/admin/settings" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-gear"></i></div>
+        <div class="menu-name">Settings</div>
+    </a>
+    <a class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-chevron-left"></i></div>
+        <div class="menu-name">Collapse</div>
+    </a>
+
+    <!-- PRODUCTS DROPDOWN -->
+    <!-- <div class="dropdown-menu-container" routerLinkActive="parent-active" #productsRla="routerLinkActive">
+        <div class="menu-item" (click)="toggleDropdown('products')" [class.active]="productsRla.isActive">
+            <div class="icon-box">
+                <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div class="menu-name">Labels</div>
+            <i class="fa-solid fa-chevron-down arrow"
+                [class.rotate]="openDropdown === 'products' || productsRla.isActive">
+            </i>
+        </div>
+        <div class="submenu" [class.show]="openDropdown === 'products' || productsRla.isActive">
+            <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <div class="menu-name">Wallet</div>
+            </a>
+            <a routerLink="/categories" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <div class="menu-name">Categories</div>
+            </a>
+        </div>
+    </div> -->
+
+    <!-- INVENTORY -->
+    <!-- <a routerLink="/inventory" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div class="menu-name">Inventory</div>
+    </a> -->
+
+    <!-- USERS DROPDOWN -->
+    <!-- <div class="dropdown-menu-container" routerLinkActive="parent-active" #usersRla="routerLinkActive">
+        <div class="menu-item" (click)="toggleDropdown('users')" [class.active]="usersRla.isActive">
+            <div class="icon-box"><i class="fa-solid fa-users-gear"></i></div>
+            <div class="menu-name">Users</div>
+            <i class="fa-solid fa-chevron-down arrow"
+                [class.rotate]="openDropdown === 'users' || usersRla.isActive"></i>
+        </div>
+        <div class="submenu" [class.show]="openDropdown === 'users' || usersRla.isActive">
+            <a routerLink="/users" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <div class="menu-name">All Users</div>
+            </a>
+            <a routerLink="/users/roles" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <div class="menu-name">Roles & Permissions</div>
+            </a>
+        </div>
+    </div> -->
+
+
+    <!-- BILLING DROPDOWN -->
+    <!-- <div class="dropdown-menu-container">
+        <div class="menu-item" (click)="toggleDropdown('billing')">
+            <div class="icon-box"><i class="fa-solid fa-receipt"></i></div>
+            <div class="menu-name">Billing</div>
+            <i class="fa-solid fa-chevron-down arrow" [class.rotate]="openDropdown === 'billing'"></i>
+        </div>
+
+        <div class="submenu" [class.show]="openDropdown === 'billing'">
+            <a routerLink="/invoice" routerLinkActive="active">
+                <div class="menu-name">Create Invoice</div>
+            </a>
+            <a routerLink="/invoice-history" routerLinkActive="active">
+                <div class="menu-name">Invoice History</div>
+            </a>
+            <a routerLink="/billing/reports" routerLinkActive="active">
+                <div class="menu-name">Reports</div>
+            </a>
+        </div>
+    </div> -->
+
+
+    <!-- CUSTOMERS -->
+    <!-- <a routerLink="/customers" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-solid fa-people-group"></i></div>
+        <div class="menu-name">Customers</div>
+    </a> -->
+
+
+    <!-- Account Pages -->
+    <div class="section-title">ACCOUNT PAGES</div>
+
+    <a routerLink="/profile" routerLinkActive="active" class="menu-item">
+        <div class="icon-box"><i class="fa-regular fa-circle-user fa-lg"></i></div>
+        <div class="menu-name">Profile</div>
+    </a>
+
+    <a href="#" class="menu-item" (click)="logout()">
+        <div class="icon-box"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+        <div class="menu-name">Log out</div>
+    </a>
+
+
+    <!-- Help Card -->
+    <!-- BOTTOM FIXED -->
+    <div class="sidebar-footer">
+
+        <div class="help-card">
+            <h6>Need help?</h6>
+            <button class="btn btn-light w-100">Docs</button>
+        </div>
+
+        <button class="btn upgrade-btn w-100 mt-3" routerLink="/pricing-plans">
+            Upgrade
+        </button>
+
+    </div>
+
+</div>

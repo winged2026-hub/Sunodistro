@@ -1,0 +1,143 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="fw-bold">Labels</h2>
+    <p class="text-muted mb-0">Manage your music Labels</p>
+  </div>
+
+  <button class="btn btn-gradient" (click)="newLabels()">
+    + New Label
+  </button>
+</div>
+
+<!-- 🔍 Search + Filter -->
+<div class="card-modern p-3 mb-4">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <input type="text" class="form-control bg-dark text-white border-0" placeholder="Search Labels..."
+        [(ngModel)]="searchText">
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-control bg-dark text-white border-0" [(ngModel)]="statusFilter">
+        <option value="">All Status</option>
+        <option value="Published">Published</option>
+        <option value="Draft">Draft</option>
+      </select>
+    </div>
+
+    <div class="col-md-3 text-end">
+      <button class="btn btn-dark toggle-btn" (click)="toggleView()">
+        <i class="fa-solid fa-border-all me-2"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 🔹 Grid View -->
+<div class="row g-4" *ngIf="viewMode === 'grid'">
+  <div class="col-md-4" *ngFor="let r of filteredLabels()">
+    <div class="card-modern p-3 release-card">
+
+      <img [src]="r.cover" class="img-fluid rounded mb-2">
+
+      <h6 class="fw-bold">{{r.title}}</h6>
+      <small class="text-muted">{{r.label}}</small>
+
+      <div class="d-flex justify-content-between mt-2">
+        <span class="badge" [ngClass]="{
+                'bg-success': r.status === 'Published',
+                'bg-warning': r.status === 'Draft'
+              }">
+          {{r.status}}
+        </span>
+
+        <small>{{r.date}}</small>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-sm btn-outline-light" (click)="editLabels(r)">Edit</button>
+
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteLabels(r.id)">Delete</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔹 Table View -->
+<div class="card-modern p-3" *ngIf="viewMode === 'table'">
+  <table class="table table-dark table-borderless align-middle">
+    <thead>
+      <tr>
+        <th>Cover</th>
+        <th>Title</th>
+        <th>Label</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of filteredLabels()">
+        <td><img [src]="r.cover" class="table-img"></td>
+        <td>{{r.title}}</td>
+        <td>{{r.label}}</td>
+        <td>
+          <span class="badge bg-success" *ngIf="r.status==='Published'">Published</span>
+          <span class="badge bg-warning" *ngIf="r.status==='Draft'">Draft</span>
+        </td>
+        <td>{{r.date}}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-light me-2" (click)="editLabels(r)">Edit</button>
+
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteLabels(r.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 🔹 Modal -->
+<div class="custom-modal" *ngIf="showModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark text-white p-4">
+
+      <h5>{{isEdit ? 'Edit Label' : 'New Label'}}</h5>
+
+      <div class="row g-3 mt-2">
+
+        <div class="col-md-6">
+          <input class="form-control bg-dark text-white border-0" placeholder="Title" [(ngModel)]="form.title">
+        </div>
+
+        <div class="col-md-6">
+          <input class="form-control bg-dark text-white border-0" placeholder="Label" [(ngModel)]="form.label">
+        </div>
+
+        <div class="col-md-6">
+          <input type="date" class="form-control bg-dark text-white border-0" [(ngModel)]="form.date">
+        </div>
+
+        <div class="col-md-6">
+          <select class="form-control bg-dark text-white border-0" [(ngModel)]="form.status">
+            <option>Published</option>
+            <option>Draft</option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <input class="form-control bg-dark text-white border-0" placeholder="Cover Image URL"
+            [(ngModel)]="form.cover">
+        </div>
+
+      </div>
+
+      <div class="mt-4 d-flex justify-content-end gap-2">
+        <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button class="btn btn-gradient" (click)="saveLabels()">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>

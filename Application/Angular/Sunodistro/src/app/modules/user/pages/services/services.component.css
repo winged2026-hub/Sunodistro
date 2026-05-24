@@ -1,0 +1,40 @@
+.list {
+    list-style: none;
+    background: rgba(255, 255, 255, 0.1);
+    /* transparent white */
+    backdrop-filter: blur(12px);
+    /* main glass effect */
+    -webkit-backdrop-filter: blur(12px);
+    /* Safari support */
+
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    padding: 1rem;
+}
+
+.list .item {
+    padding: 1rem;
+    border-radius: .5rem;
+}
+
+.list .item:hover {
+    background: var(--primary-gradient);
+    background-size: 300% 300%;
+    animation: gradientMove 6s ease infinite;
+    /* transparent white */
+    backdrop-filter: blur(12px);
+    /* main glass effect */
+    -webkit-backdrop-filter: blur(12px);
+    /* Safari support */
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.list a {
+    color: #fff;
+    text-decoration: none;
+}

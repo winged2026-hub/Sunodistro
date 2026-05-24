@@ -1,0 +1,290 @@
+.release-page {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* horizontal center */
+  align-items: center;
+  /* vertical center */
+  min-height: 100vh;
+  /* full screen height */
+  padding: 10px;
+}
+
+/* Back button */
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #111827;
+  border: none;
+  color: white;
+}
+
+/* Avatar */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Tabs */
+.tabs-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  background: #e5e7eb;
+  border-radius: 50px;
+  padding: 6px;
+  width: 400px;
+}
+
+/* Slider */
+.tab-slider {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc(100% / 3 - 10px);
+  height: calc(100% - 10px);
+  background: var(--primary-gradient);
+  background-size: 300% 300%;
+  animation: gradientMove 6s ease infinite;
+  border-radius: 50px;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+/* Tabs */
+.tab {
+  flex: 1;
+  text-align: center;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  font-weight: 600;
+  color: #374151;
+  z-index: 2;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Active */
+.tab.active {
+  color: #fff;
+}
+
+/* Form */
+
+.form-section input,
+.form-section textarea,
+.form-section select {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  color: #fff;
+}
+
+.form-section input::placeholder,
+.form-section textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Upload */
+/* Form */
+.form-section {
+  width: 100%;
+  max-width: 900px;
+  /* tighter = better UX */
+  /* background: #020617; */
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.upload-box {
+  width: 120px;
+  height: 120px;
+  background: #111827;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px dashed #374151;
+  transition: 0.3s;
+}
+
+.upload-box:hover {
+  border-color: #6366f1;
+}
+
+/* Upload text */
+.upload-text {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* Image preview */
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay on hover */
+.overlay-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  font-size: 12px;
+  padding: 4px;
+  color: #fff;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.upload-box:hover .overlay-text {
+  opacity: 1;
+}
+
+/* Inputs */
+.custom-input {
+  background: #111827;
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  height: 45px;
+}
+
+
+/* Inputs */
+.custom-input {
+  background: #111827;
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  height: 45px;
+}
+
+.custom-input:focus {
+  box-shadow: none;
+}
+
+/* Info */
+.info-box {
+  background: #1f2937;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Hint */
+.hint {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.submit-btn {
+  flex: 1;
+  text-align: center;
+  border: none;
+  background: var(--primary-gradient);
+  margin-top: 1rem;
+  padding: 10px 26px;
+  border-radius: 20rem;
+  font-weight: 600;
+  color: #fff;
+  z-index: 2;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-select {
+  color: #000 !important;
+}
+
+
+
+
+.track-card-modern {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: #f9741631;
+  transition: 0.3s;
+}
+
+.track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  cursor: pointer;
+  background: #f97316;
+}
+
+
+.left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.track-number {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.track-info .title {
+  font-weight: 500;
+}
+
+.track-info .sub {
+  font-size: 12px;
+}
+
+.uploaded {
+  color: green;
+}
+
+.pending {
+  color: rgb(0, 0, 0);
+}
+
+.chevron {
+  transition: 0.3s;
+}
+
+.chevron.rotate {
+  transform: rotate(180deg);
+}
+
+/* COLLAPSIBLE */
+.track-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s ease;
+  padding: 0 14px;
+}
+
+.track-body.open {
+  max-height: 1800px;
+  /* big enough value */
+  padding: 14px;
+}

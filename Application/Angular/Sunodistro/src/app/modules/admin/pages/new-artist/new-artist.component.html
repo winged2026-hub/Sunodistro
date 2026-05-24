@@ -1,0 +1,73 @@
+<div class="artist-page">
+
+    <div class="form-section" [formGroup]="artistForm">
+
+        <div class="mb-4">
+            <label class="form-label">Artist Pic *</label>
+
+            <div class="upload-box" (click)="fileInput.click()">
+
+                <!-- Hidden input -->
+                <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden />
+
+                <!-- Preview -->
+                <ng-container *ngIf="imagePreview; else uploadPlaceholder">
+                    <img [src]="imagePreview" class="preview-img" />
+                    <div class="overlay-text">Reupload</div>
+                </ng-container>
+
+                <!-- Placeholder -->
+                <ng-template #uploadPlaceholder>
+                    <span class="upload-text">Upload</span>
+                </ng-template>
+
+            </div>
+        </div>
+
+        <!-- Name -->
+        <div class="mb-4">
+            <label>Artist Name*</label>
+            <input formControlName="name" class="form-control custom-input">
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+            <label>Artist Email*</label>
+            <input formControlName="email" class="form-control custom-input">
+        </div>
+
+        <!-- 🔗 LINKS SECTION -->
+        <div formArrayName="links" class="mb-4">
+
+            <label class="mb-2">Artist Links</label>
+
+            <div *ngFor="let link of links.controls; let i = index" [formGroupName]="i" class="link-box mb-3">
+
+                <input formControlName="name" placeholder="Platform (Spotify, YouTube)"
+                    class="form-control custom-input mb-2">
+
+                <input formControlName="link" placeholder="https://..." class="form-control custom-input mb-2">
+
+                <button type="button" class="remove-btn" (click)="removeLink(i)">
+                    Remove
+                </button>
+
+            </div>
+
+            <!-- ➕ Add More -->
+            <button type="button" class="add-btn" (click)="addLink()">
+                + Add More Links
+            </button>
+
+        </div>
+
+        <!-- Submit -->
+        <div class="text-end">
+            <button class="submit-btn" (click)="submit()">
+                Create
+            </button>
+        </div>
+
+    </div>
+
+</div>

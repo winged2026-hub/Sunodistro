@@ -1,0 +1,322 @@
+<!-- 🔹 Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="fw-bold">Releases</h2>
+    <p class="text-muted mb-0">Manage your music releases</p>
+  </div>
+
+  <button class="btn btn-gradient" (click)="newRelease()">
+    + New Release
+  </button>
+</div>
+
+<!-- 🔥 TYPE FILTER (NEW) -->
+<div class="mb-3 d-flex gap-2">
+  <button class="btn btn-sm text-white" [class.btn-primary]="activeFilter==='ALL'" (click)="filter('ALL')">All</button>
+
+  <button class="btn btn-sm text-white" [class.btn-primary]="activeFilter==='SINGLE'"
+    (click)="filter('SINGLE')">Singles</button>
+
+  <button class="btn btn-sm text-white" [class.btn-primary]="activeFilter==='EP'" (click)="filter('EP')">EPs</button>
+
+  <button class="btn btn-sm text-white" [class.btn-primary]="activeFilter==='ALBUM'"
+    (click)="filter('ALBUM')">Albums</button>
+</div>
+<hr>
+<!-- 🔍 Search + Filter -->
+<div class="card-modern p-3 mb-4">
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <input type="text" class="form-control bg-dark text-white border-0" placeholder="Search releases..."
+        [(ngModel)]="searchText" (input)="applyFilters()">
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-control bg-dark text-white border-0" [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <option value="">All Status</option>
+        <option value="DRAFT">Draft</option>
+        <option value="SUBMITTED">Submitted</option>
+        <option value="DISTRIBUTED">Distributed</option>
+      </select>
+    </div>
+
+    <div class="col-md-3 text-end">
+      <button class="btn btn-dark toggle-btn" (click)="toggleView()">
+        <i class="fa-solid fa-border-all me-2"></i>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🔹 Grid View -->
+<div class="row g-4" *ngIf="viewMode === 'grid'">
+  <div class="col-md-4" *ngFor="let r of filteredReleases">
+    <div class="card-modern p-3 release-card" (click)="viewTracks(r)">
+
+      <div class="position-relative">
+
+        <img [src]="r.artwork" class="img-fluid rounded mb-2">
+
+        <!-- 🔥 TYPE BADGE -->
+        <span class="badge position-absolute top-0 start-0 m-2" [ngClass]="{
+            'bg-primary': r.releaseType === 'SINGLE',
+            'bg-warning text-dark': r.releaseType === 'EP',
+            'bg-danger': r.releaseType === 'ALBUM'
+          }">
+          {{ r.releaseType }}
+        </span>
+
+      </div>
+
+      <div class="d-flex justify-content-between mt-2">
+        <h6 class="fw-bold text-white">{{r.releaseTitle}}</h6>
+
+        <span class="badge rounded-pill" [ngClass]="{
+            'bg-success': r.status === 'DISTRIBUTED',
+            'bg-warning': r.status === 'DRAFT',
+            'bg-info': r.status === 'SUBMITTED'
+          }">
+          {{r.status}}
+        </span>
+      </div>
+
+      <small class="text-muted">{{r.artist?.name}}</small><br>
+      <small class="text-muted">{{r.releaseDate}}</small>
+
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-sm btn-outline-light" (click)="editRelease(r); $event.stopPropagation()">
+          Edit
+        </button>
+
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteRelease(r.id); $event.stopPropagation()">
+          Delete
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🎵 TRACKS MODAL -->
+<div class="custom-modal" *ngIf="showTracksModal">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content bg-dark text-white p-4">
+
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h5>{{selectedRelease?.releaseTitle}}</h5>
+          <small class="text-muted">{{selectedRelease?.artist?.name}}</small>
+        </div>
+
+        <button class="btn btn-sm btn-secondary" (click)="showTracksModal=false">
+          Close
+        </button>
+      </div>
+
+      <hr>
+
+      <!-- ✅ TRACK TABLE -->
+      <table class="table table-dark table-striped align-middle mt-3">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Track Title</th>
+            <th>Version</th>
+            <th>Genre</th>
+            <th>Language</th>
+            <th>Explicit</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let t of selectedRelease?.tracks; let i = index">
+
+            <td>{{i + 1}}</td>
+
+            <td>
+              <strong>{{t.trackTitle}}</strong>
+            </td>
+
+            <td>{{t.version || 'Original'}}</td>
+
+            <td>{{t.genre}}</td>
+
+            <td>{{t.language}}</td>
+
+            <td>
+              <span class="badge bg-danger" *ngIf="t.explicitLyrics">Explicit</span>
+              <span class="badge bg-secondary" *ngIf="!t.explicitLyrics">Clean</span>
+            </td>
+
+            <td>
+              <button class="btn btn-sm btn-outline-light me-2" (click)="editTrack(t)">
+                Edit
+              </button>
+
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteTrack(i)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔹 Table View -->
+<div class="card-modern p-3" *ngIf="viewMode === 'table'">
+  <table class="table table-dark table-borderless align-middle">
+
+    <thead>
+      <tr>
+        <th>Cover</th>
+        <th>Title</th>
+        <th>Artist</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of filteredReleases">
+
+        <td><img [src]="r.artwork" class="table-img"></td>
+
+        <td>{{r.releaseTitle}}</td>
+        <td>{{r.artist?.name}}</td>
+
+        <td>
+          <span class="badge bg-success" *ngIf="r.status==='DISTRIBUTED'">Distributed</span>
+          <span class="badge bg-warning" *ngIf="r.status==='DRAFT'">Draft</span>
+          <span class="badge bg-info" *ngIf="r.status==='SUBMITTED'">Submitted</span>
+        </td>
+
+        <td>{{r.releaseDate}}</td>
+
+        <td>
+          <button class="btn btn-sm btn-outline-light me-2" (click)="editRelease(r)">Edit</button>
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteRelease(r.id)">Delete</button>
+        </td>
+
+      </tr>
+    </tbody>
+
+  </table>
+</div>
+
+<!-- 🔹 Modal -->
+<div class="custom-modal" *ngIf="showModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark text-white p-4">
+
+      <h5>{{isEdit ? 'Edit Release / Track' : 'New Release'}}</h5>
+
+      <!-- RELEASE -->
+      <div class="row g-3 mt-2">
+
+        <div class="col-md-6">
+          <label>Release Title</label>
+          <input class="form-control text-dark" [(ngModel)]="form.releaseTitle" name="releaseTitle">
+        </div>
+
+        <div class="col-md-6">
+          <label>Artist</label>
+          <input class="form-control text-dark" [(ngModel)]="form.artist.name" *ngIf="form.artist" name="artistName">
+        </div>
+
+        <div class="col-md-6">
+          <label>Release Date</label>
+          <input type="date" class="form-control text-dark" [(ngModel)]="form.releaseDate" name="releaseDate">
+        </div>
+
+        <div class="col-md-6">
+          <label>Status</label>
+          <select class="form-control text-dark" [(ngModel)]="form.status" name="status">
+            <option value="DRAFT">Draft</option>
+            <option value="SUBMITTED">Submitted</option>
+            <option value="DISTRIBUTED">Distributed</option>
+          </select>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- TRACK -->
+      <div *ngIf="form.tracks?.length">
+
+        <h6 class="text-info">Tracks</h6>
+
+        <div *ngFor="let t of form.tracks; let i = index" class="mb-4 p-3 border rounded">
+
+          <h6>Track #{{ i + 1 }}</h6>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label>Track Title</label>
+              <input class="form-control text-dark" [(ngModel)]="t.trackTitle" name="trackTitle{{i}}">
+            </div>
+
+            <div class="col-md-6">
+              <label>Version</label>
+              <input class="form-control text-dark" [(ngModel)]="t.version" name="version{{i}}">
+            </div>
+
+            <div class="col-md-6">
+              <label>Genre</label>
+              <input class="form-control text-dark" [(ngModel)]="t.genre" name="genre{{i}}">
+            </div>
+
+            <div class="col-md-6">
+              <label>Language</label>
+              <input class="form-control text-dark" [(ngModel)]="t.language" name="language{{i}}">
+            </div>
+
+            <div class="col-md-6">
+              <label>Producer</label>
+              <input class="form-control text-dark" [(ngModel)]="t.producer" name="producer{{i}}">
+            </div>
+
+            <div class="col-md-6">
+              <label>Publisher</label>
+              <input class="form-control text-dark" [(ngModel)]="t.publisher" name="publisher{{i}}">
+            </div>
+
+            <div class="col-md-6">
+              <label>ISRC</label>
+              <input class="form-control text-dark" [(ngModel)]="t.isrc" name="isrc{{i}}">
+            </div>
+
+            <div class="col-md-6">
+              <label>Explicit</label>
+              <select class="form-control text-dark" [(ngModel)]="t.explicitLyrics" name="explicit{{i}}">
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+              </select>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="mt-4 d-flex justify-content-end gap-2">
+        <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button class="btn btn-gradient" (click)="saveRelease()">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>
